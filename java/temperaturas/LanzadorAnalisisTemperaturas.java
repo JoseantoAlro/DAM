@@ -1,4 +1,4 @@
-package temperaturas;
+package Temperaturas;
 
 public class LanzadorAnalisisTemperaturas {
 	

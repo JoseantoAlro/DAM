@@ -3,11 +3,12 @@ package b5_e5;
 public class Cocinero extends Thread {
 	private final Semaforo semaforo;
 
-	public Cocinero(Semaforo semaforo, String nombre) {
+	public Cocinero(Semaforo semaforo, String nombre) throws InterruptedException {
 		super(nombre);
 		this.semaforo = semaforo;
 	}
 
+	
 	@Override
 	public void run() {
 		while (true) {

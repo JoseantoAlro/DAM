@@ -21,6 +21,6 @@ public class GestionaVocales {
 		h3.join();
 		h4.join();
 		h5.join();
-		System.out.println(cc.getVocalesTotales());
+		System.out.println("hay "+cc.getVocalesTotales()+ " Vocales");
 	}
 }

@@ -30,6 +30,6 @@ public class Semaforo {
 
 	public void release(int i) {
 		// TODO Auto-generated method stub
-		
+		semaforo.release();
 	}
 }

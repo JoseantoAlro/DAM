@@ -5,15 +5,11 @@ import java.util.List;
 
 
 public class GestionaRestaurante {
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		List<Thread> hilos = new ArrayList<>();
 		Semaforo semaforoCocina = new Semaforo(3);
-		try {
-			semaforoCocina.acquire(3);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+
+		
 		Cocinero c1 = new Cocinero(semaforoCocina, "cocinero");
 		int numHilos = 3;
 

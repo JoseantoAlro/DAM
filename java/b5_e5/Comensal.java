@@ -12,7 +12,14 @@ public class Comensal extends Thread{
 
 	@Override
 	public void run() {
-		System.out.println("comiendo");
+		try {
+			semaforo.acquire(1);
+			System.out.println("comiendo");
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		
 	}
 }
