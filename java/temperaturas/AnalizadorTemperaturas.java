@@ -1,4 +1,4 @@
-package Temperaturas;
+package temperaturas;
 
 import java.io.File;
 import java.io.FileNotFoundException;
