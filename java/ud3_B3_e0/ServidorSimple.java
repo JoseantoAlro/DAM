@@ -22,7 +22,7 @@ public class ServidorSimple {
 				System.out.println("Nuevo cliente conectado: " + socketCliente.getInetAddress());
 				// 2. Lanza un hilo nuevo para este cliente específico
 				// Esto permite que el bucle vuelva al accept() inmediatamente
-				new ManejaHilos(socketCliente).start();
+				new HilosServidor(socketCliente).start();
 
 			}
 

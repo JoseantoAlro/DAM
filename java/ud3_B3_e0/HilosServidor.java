@@ -6,10 +6,10 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class ManejaHilos extends Thread {
+public class HilosServidor extends Thread {
 	private Socket socket;
 
-	public ManejaHilos(Socket hiloSocket) {
+	public HilosServidor(Socket hiloSocket) {
 		super();
 		socket = hiloSocket;
 	}
@@ -22,15 +22,17 @@ public class ManejaHilos extends Thread {
 			entrada = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 
 			PrintWriter salida = new PrintWriter(socket.getOutputStream(), true);
-			salida.println("Bienvenido. Escribe algo (o 'fin' para salir):");
+			salida.println("Bienvenido." + this.socket.getPort());
 			String mensaje;
-			while ((mensaje = entrada.readLine()) != null && !mensaje.equalsIgnoreCase("fin")) {
-				System.out.println("Cliente dice: " + mensaje);
-				salida.println("Servidor responde: " + mensaje.toUpperCase());
+			
+			try {
+				Thread.sleep(5000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
 			}
-			if (mensaje != null && mensaje.equalsIgnoreCase("fin")) {
-				salida.println("Cerrando sesión. ¡Hasta pronto!");
-			}
+
+			salida.println("Cerrando sesión. ¡Hasta pronto!");
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
